@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple PWA example app">
+    <meta name="theme-color" content="#2196F3">
+    <title>Simple PWA App</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simple PWA App</h1>
+            <p>This app works offline!</p>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Add Todo</h2>
+                <input type="text" id="todoInput" placeholder="Enter a task...">
+                <button id="addBtn">Add</button>
+            </section>
+
+            <section class="card">
+                <h2>Your Todos</h2>
+                <ul id="todoList"></ul>
+            </section>
+
+            <section class="card">
+                <h2>Status</h2>
+                <p id="status">Online</p>
+                <button id="installBtn" style="display:none;">Install App</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Simple PWA App</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
