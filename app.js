@@ -1,7 +1,12 @@
 // Register Service Worker
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js')
-        .then(reg => console.log('Service Worker registered'))
+        .then(reg => {
+            console.log('Service Worker registered');
+            reg.addEventListener('updatefound', () => {
+                console.log('Service Worker updated');
+            });
+        })
         .catch(err => console.log('Service Worker registration failed:', err));
 }
 
@@ -10,6 +15,7 @@ let deferredPrompt;
 const installBtn = document.getElementById('installBtn');
 
 window.addEventListener('beforeinstallprompt', (e) => {
+    console.log('beforeinstallprompt event fired');
     e.preventDefault();
     deferredPrompt = e;
     installBtn.style.display = 'block';
@@ -42,77 +48,51 @@ window.addEventListener('offline', () => {
     statusEl.classList.add('offline');
 });
 
-// Todo App Logic
-const todoInput = document.getElementById('todoInput');
-const addBtn = document.getElementById('addBtn');
-const todoList = document.getElementById('todoList');
-
-// Load todos from localStorage
-function loadTodos() {
-    const todos = JSON.parse(localStorage.getItem('todos')) || [];
-    todos.forEach(todo => renderTodo(todo.text, todo.id, todo.completed));
-}
-
-// Save todos to localStorage
-function saveTodos() {
-    const todos = Array.from(todoList.children).map(item => ({
-        id: item.dataset.id,
-        text: item.textContent.replace('Delete', '').trim(),
-        completed: item.classList.contains('completed')
-    }));
-    localStorage.setItem('todos', JSON.stringify(todos));
-}
-
-// Render a todo item
-function renderTodo(text, id, completed = false) {
-    const li = document.createElement('li');
-    li.className = 'todo-item' + (completed ? ' completed' : '');
-    li.dataset.id = id;
-
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.checked = completed;
-    checkbox.addEventListener('change', () => {
-        li.classList.toggle('completed');
-        saveTodos();
-    });
-
-    const label = document.createElement('label');
-    label.textContent = text;
-
-    const deleteBtn = document.createElement('button');
-    deleteBtn.className = 'delete-btn';
-    deleteBtn.textContent = 'Delete';
-    deleteBtn.addEventListener('click', (e) => {
+// Smooth Scrolling
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        li.remove();
-        saveTodos();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
     });
+});
 
-    li.appendChild(checkbox);
-    li.appendChild(label);
-    li.appendChild(deleteBtn);
-    todoList.appendChild(li);
+// Form Submission
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const email = contactForm.querySelector('input[type="email"]').value;
+        const message = contactForm.querySelector('textarea').value;
+        
+        // Simulate form submission
+        console.log('Form submitted:', { email, message });
+        
+        // Show success message
+        const btn = contactForm.querySelector('button');
+        const originalText = btn.textContent;
+        btn.textContent = 'Message sent!';
+        btn.style.background = '#4ade80';
+        
+        // Reset after 3 seconds
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+            contactForm.reset();
+        }, 3000);
+    });
 }
 
-// Add new todo
-addBtn.addEventListener('click', () => {
-    const text = todoInput.value.trim();
-    if (text) {
-        const id = Date.now().toString();
-        renderTodo(text, id);
-        saveTodos();
-        todoInput.value = '';
-        todoInput.focus();
-    }
-});
-
-// Allow Enter key
-todoInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        addBtn.click();
-    }
-});
-
-// Load todos on page load
-document.addEventListener('DOMContentLoaded', loadTodos);
+// CTA Button Click
+const ctaButton = document.querySelector('.cta-button');
+if (ctaButton) {
+    ctaButton.addEventListener('click', () => {
+        const featuresSection = document.querySelector('#features');
+        if (featuresSection) {
+            featuresSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    });
+}
